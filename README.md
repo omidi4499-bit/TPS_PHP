@@ -1,44 +1,36 @@
-# TP 03 — Salon de discussion
+# TP 04 — Formulaire d'inscription
 
-Mini-application de messagerie instantanée réalisée en PHP. Les participants choisissent un pseudo, publient des messages horodatés et consultent les 15 messages les plus récents. Le fil s'actualise automatiquement toutes les 5 secondes et peut aussi être rafraîchi manuellement.
+Formulaire d'inscription en PHP avec validation côté serveur, messages d'erreur accessibles et récapitulatif des données valides.
 
 ## Fonctionnalités
 
-- Choix et modification du pseudo, conservé dans la session PHP.
-- Publication de messages via un formulaire HTTP `POST`.
-- Horodatage automatique à l'heure du serveur.
-- Historique chronologique limité aux 15 derniers messages.
-- Actualisation automatique et bouton d'actualisation manuelle.
-- Persistance dans un fichier texte (`messages.txt`), sans base de données.
+- Validation du nom (2 à 40 caractères, lettres, espaces, apostrophes et traits d'union).
+- Validation de l'adresse e-mail.
+- Validation d'un numéro de téléphone à 10 chiffres commençant par 0.
+- Vérification de la robustesse du mot de passe : au moins 8 caractères, une majuscule, un chiffre et un caractère spécial.
+- Conservation des champs non sensibles après une soumission invalide.
+- Échappement des valeurs affichées afin de prévenir l'injection HTML.
+- Interface responsive avec retours d'erreur associés aux champs.
+
+Le mot de passe sert uniquement à la validation : il n'est ni affiché ni enregistré.
 
 ## Prérequis
 
 - PHP 7.4 ou plus récent.
-- Un navigateur récent avec JavaScript activé.
-- Aucun paquet ou service de base de données supplémentaire.
+- Un navigateur récent.
 
-## Lancer avec le serveur PHP intégré
+Aucune base de données ni dépendance supplémentaire n'est nécessaire.
 
-Depuis le dossier du projet, exécutez :
+## Lancer le formulaire
+
+Depuis la racine du dépôt, démarrez le serveur PHP intégré :
 
 ```bash
 php -S localhost:8000
 ```
 
-Ouvrez ensuite [http://localhost:8000](http://localhost:8000) dans votre navigateur.
-
-## Lancer avec XAMPP
-
-1. Copiez le dossier du projet dans le répertoire `htdocs` de XAMPP, par exemple `htdocs/tp3_chat`.
-2. Démarrez Apache dans le panneau de contrôle XAMPP.
-3. Ouvrez [http://localhost/tp3_chat/](http://localhost/tp3_chat/) dans votre navigateur.
-
-## Persistance des messages
-
-Les messages sont enregistrés dans `messages.txt`, créé automatiquement lors du premier envoi. Le processus PHP/Apache doit avoir le droit d'écrire dans le dossier du projet. Ce fichier est ignoré par Git afin de ne pas publier l'historique local des conversations.
-
-Le pseudo est conservé dans la session du navigateur. Les dates affichées utilisent le fuseau horaire configuré sur le serveur PHP.
+Ouvrez ensuite [http://localhost:8000/tp4_formulaire.php](http://localhost:8000/tp4_formulaire.php).
 
 ## Limites
 
-Cette application est destinée à un exercice pédagogique. La persistance par fichier texte convient à une petite démonstration, mais pas à un salon public ou à un usage avec un grand nombre de participants.
+Ce formulaire est un exercice pédagogique : il valide les champs et affiche un récapitulatif, mais ne crée pas de compte et ne stocke aucune donnée.
