@@ -1,60 +1,31 @@
-# TP 05 - Formulaire de connexion PHP
+# TP 06 — Téléversement de fichiers
 
-Ce projet présente une authentification simple avec PHP et les sessions.
+Petite interface PHP pour téléverser, consulter et supprimer des images et des documents.
 
 ## Prérequis
 
-- PHP 7.4 ou une version plus récente
-- Un navigateur web
+- PHP 7 ou plus récent.
+- Le serveur PHP doit pouvoir créer et écrire dans le dossier `uploads/`.
+- Pour une détection MIME complète, activez l’extension PHP `fileinfo`. Sans elle, les images sont vérifiées avec leurs métadonnées et les PDF avec leur signature.
 
-## Démarrage
+## Lancer le projet
 
-Depuis le dossier du projet, lancez le serveur PHP intégré :
+Depuis le dossier du projet, démarrez le serveur PHP intégré :
 
 ```powershell
 php -S localhost:8000
 ```
 
-Ouvrez ensuite :
+Ouvrez ensuite [http://localhost:8000/tp6_upload.php](http://localhost:8000/tp6_upload.php).
 
-[http://localhost:8000/login.php](http://localhost:8000/login.php)
+Le dossier `uploads/` est créé automatiquement au premier chargement. En hébergement, configurez `upload_max_filesize` à au moins `2M` et `post_max_size` à une valeur supérieure, par exemple `3M`.
 
-## Informations de connexion
+## Fonctionnalités
 
-| Profil | Identifiant | Mot de passe |
-| --- | --- | --- |
-| Administrateur | `admin` | `Ensa@2026` |
-| Membre | `member` | `Ensas@2026` |
+- Accepte les fichiers JPG, JPEG, PNG et PDF, jusqu’à 2 Mo.
+- Contrôle l’extension et le type réel du fichier côté serveur.
+- Génère un nom aléatoire unique et enregistre le fichier avec `move_uploaded_file()`.
+- Affiche les fichiers importés, avec aperçu des images et lien d’ouverture.
+- Affiche les erreurs de téléversement et permet la suppression par formulaire POST protégé par jeton CSRF.
 
-## Fonctionnement
-
-1. L'utilisateur saisit son identifiant et son mot de passe.
-2. PHP vérifie l'identifiant et le mot de passe haché sur la page `login.php`.
-3. Si les informations sont correctes, l'identifiant, le nom et le rôle sont enregistrés dans `$_SESSION`.
-4. L'utilisateur est redirigé vers `profil.php`.
-5. Depuis cette page, il peut consulter ses informations et se déconnecter.
-6. La déconnexion détruit les données de session.
-
-## Pages du projet
-
-- `login.php` : formulaire de connexion et vérification des informations.
-- `profil.php` : espace membre accessible uniquement après connexion.
-- `logout.php` : traitement sécurisé de la déconnexion.
-
-## Sécurité intégrée
-
-- Protection contre la fixation d'identifiant de session.
-- Jeton CSRF pour le formulaire de connexion et la déconnexion.
-- Vérification des mots de passe avec `password_verify()`.
-- Échappement des données affichées avec `htmlspecialchars()`.
-- Déconnexion effectuée en méthode POST.
-
-## Sessions PHP utilisées
-
-- `session_start()` démarre ou reprend la session.
-- `$_SESSION` contient les informations de l'utilisateur connecté.
-- `session_unset()` retire les variables de session à la déconnexion.
-- `session_destroy()` détruit complètement la session.
-- Les visiteurs non connectés sont automatiquement redirigés vers `login.php`.
-
-> Cette version utilise un utilisateur simulé dans le code PHP. Dans une application réelle, les identifiants doivent être stockés dans une base de données et les mots de passe hachés avec `password_hash()`.
+Le formulaire utilise `enctype="multipart/form-data"` et les fichiers reçus sont traités via `$_FILES`.
