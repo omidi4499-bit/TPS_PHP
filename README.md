@@ -1,36 +1,60 @@
-# TP 04 — Formulaire d'inscription
+# TP 05 - Formulaire de connexion PHP
 
-Formulaire d'inscription en PHP avec validation côté serveur, messages d'erreur accessibles et récapitulatif des données valides.
-
-## Fonctionnalités
-
-- Validation du nom (2 à 40 caractères, lettres, espaces, apostrophes et traits d'union).
-- Validation de l'adresse e-mail.
-- Validation d'un numéro de téléphone à 10 chiffres commençant par 0.
-- Vérification de la robustesse du mot de passe : au moins 8 caractères, une majuscule, un chiffre et un caractère spécial.
-- Conservation des champs non sensibles après une soumission invalide.
-- Échappement des valeurs affichées afin de prévenir l'injection HTML.
-- Interface responsive avec retours d'erreur associés aux champs.
-
-Le mot de passe sert uniquement à la validation : il n'est ni affiché ni enregistré.
+Ce projet présente une authentification simple avec PHP et les sessions.
 
 ## Prérequis
 
-- PHP 7.4 ou plus récent.
-- Un navigateur récent.
+- PHP 7.4 ou une version plus récente
+- Un navigateur web
 
-Aucune base de données ni dépendance supplémentaire n'est nécessaire.
+## Démarrage
 
-## Lancer le formulaire
+Depuis le dossier du projet, lancez le serveur PHP intégré :
 
-Depuis la racine du dépôt, démarrez le serveur PHP intégré :
-
-```bash
+```powershell
 php -S localhost:8000
 ```
 
-Ouvrez ensuite [http://localhost:8000/tp4_formulaire.php](http://localhost:8000/tp4_formulaire.php).
+Ouvrez ensuite :
 
-## Limites
+[http://localhost:8000/login.php](http://localhost:8000/login.php)
 
-Ce formulaire est un exercice pédagogique : il valide les champs et affiche un récapitulatif, mais ne crée pas de compte et ne stocke aucune donnée.
+## Informations de connexion
+
+| Profil | Identifiant | Mot de passe |
+| --- | --- | --- |
+| Administrateur | `admin` | `Ensa@2026` |
+| Membre | `member` | `Ensas@2026` |
+
+## Fonctionnement
+
+1. L'utilisateur saisit son identifiant et son mot de passe.
+2. PHP vérifie l'identifiant et le mot de passe haché sur la page `login.php`.
+3. Si les informations sont correctes, l'identifiant, le nom et le rôle sont enregistrés dans `$_SESSION`.
+4. L'utilisateur est redirigé vers `profil.php`.
+5. Depuis cette page, il peut consulter ses informations et se déconnecter.
+6. La déconnexion détruit les données de session.
+
+## Pages du projet
+
+- `login.php` : formulaire de connexion et vérification des informations.
+- `profil.php` : espace membre accessible uniquement après connexion.
+- `logout.php` : traitement sécurisé de la déconnexion.
+
+## Sécurité intégrée
+
+- Protection contre la fixation d'identifiant de session.
+- Jeton CSRF pour le formulaire de connexion et la déconnexion.
+- Vérification des mots de passe avec `password_verify()`.
+- Échappement des données affichées avec `htmlspecialchars()`.
+- Déconnexion effectuée en méthode POST.
+
+## Sessions PHP utilisées
+
+- `session_start()` démarre ou reprend la session.
+- `$_SESSION` contient les informations de l'utilisateur connecté.
+- `session_unset()` retire les variables de session à la déconnexion.
+- `session_destroy()` détruit complètement la session.
+- Les visiteurs non connectés sont automatiquement redirigés vers `login.php`.
+
+> Cette version utilise un utilisateur simulé dans le code PHP. Dans une application réelle, les identifiants doivent être stockés dans une base de données et les mots de passe hachés avec `password_hash()`.
